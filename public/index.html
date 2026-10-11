@@ -13,7 +13,9 @@
   <link rel="preload" href="/fonts/outfit/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/js/theme.js"></script>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/simulator.css">
   <script src="/js/main.js" defer></script>
+  <script src="/js/simulator.js" defer></script>
   <script type="application/json" id="i18n">{{I18N_JSON}}</script>
 </head>
 <body class="is-loading">
@@ -225,6 +227,7 @@
     <div class="product__price" data-reveal>
       <span>{{t.prod.from}}</span><b>₹{{PRICE_FIRST}}</b><span>{{t.prod.swPrinter}}</span><span class="product__plus">+ ₹{{MONTHLY}}{{t.prod.perMonth}}</span>
     </div>
+    <p data-reveal><a class="btn btn--ink try__cta" href="#try">{{t.sim.cta}} <i class="arrow" aria-hidden="true"></i></a></p>
   </div>
 
   <div class="product__visual" data-reveal>
@@ -255,10 +258,61 @@
 
 <div class="divider" data-reveal aria-hidden="true"></div>
 
+<!-- ============ TRY IT LIVE (app simulator) ============ -->
+<section class="try section" id="try">
+  <div class="section__head section__head--center">
+    <p class="eyebrow" data-num="04" data-reveal>{{t.sim.eyebrow}}</p>
+    <h2 class="h2" data-reveal>{{t.sim.h2}}</h2>
+    <p class="lead try__lead" data-reveal>{{t.sim.lead}}</p>
+  </div>
+
+  <div class="sim" id="sim" data-os="android" data-reveal>
+    <div class="sim__controls">
+      <div class="sim__os" role="radiogroup" aria-label="{{t.sim.osLabel}}">
+        <button type="button" role="radio" aria-checked="true" data-os="android"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10h10v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zM7 9a5 5 0 0 1 10 0zM9 5 7.5 3M15 5l1.5-2M4.5 10v6M19.5 10v6"/></svg>Android</button>
+        <button type="button" role="radio" aria-checked="false" data-os="ios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3c0 2-1.5 3.5-3.5 3.5C12.5 4.5 14 3 16 3zM17.5 12.5c0-2 1.6-3 1.7-3.1-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7s-1.6-.7-2.6-.7c-1.4 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2 1 0 1.4-.6 2.6-.6s1.6.6 2.6.6c1.1 0 1.8-1 2.4-2 .8-1.1 1.1-2.2 1.1-2.3 0 0-2.1-.8-2.1-3z"/></svg>iPhone</button>
+        <span class="sim__os-pill" aria-hidden="true"></span>
+      </div>
+      <ol class="sim__steps" id="simSteps">
+        <li data-step="add"><i aria-hidden="true"></i>{{t.sim.step1}}</li>
+        <li data-step="review"><i aria-hidden="true"></i>{{t.sim.step2}}</li>
+        <li data-step="print"><i aria-hidden="true"></i>{{t.sim.step3}}</li>
+        <li data-step="sales"><i aria-hidden="true"></i>{{t.sim.step4}}</li>
+      </ol>
+      <button type="button" class="btn btn--sm btn--ghost sim__reset" id="simReset">{{t.sim.reset}}</button>
+    </div>
+
+    <div class="sim__device">
+      <div class="dev" id="simDevice">
+        <div class="dev__hw" aria-hidden="true"><span class="dev__btn dev__btn--a"></span><span class="dev__btn dev__btn--b"></span><span class="dev__btn dev__btn--c"></span></div>
+        <div class="dev__screen scope-paper" id="simScreen" role="region" aria-label="{{t.sim.screenLabel}}">
+          <div class="dev__status" aria-hidden="true">
+            <span class="dev__time" id="simTime">9:41</span>
+            <span class="dev__cam"></span>
+            <span class="dev__icons"><svg viewBox="0 0 18 12"><path d="M1 11h2V8H1zM5 11h2V6H5zM9 11h2V4H9zM13 11h2V1h-2z"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 1 4.2a10 10 0 0 1 14 0z"/></svg><b class="dev__batt"><i></i></b></span>
+          </div>
+          <div class="dev__app" id="simApp"></div>
+          <div class="dev__home" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sim__printer">
+      <div class="sprinter" id="simPrinter">
+        <div class="sprinter__paper" id="simReceipt" aria-live="polite"></div>
+        <div class="sprinter__body"><span class="sprinter__slot"></span><span class="sprinter__brand">PLANT BILL</span><span class="sprinter__led"></span></div>
+      </div>
+      <p class="sim__note">{{t.sim.note}}</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider" data-reveal aria-hidden="true"></div>
+
 <!-- ============ FEATURES ============ -->
 <section class="features section" id="features">
   <div class="section__head">
-    <p class="eyebrow" data-num="04" data-reveal>{{t.feat.eyebrow}}</p>
+    <p class="eyebrow" data-num="05" data-reveal>{{t.feat.eyebrow}}</p>
     <h2 class="h2" data-reveal>{{t.feat.h2}}</h2>
   </div>
   <div class="features__grid">
@@ -305,7 +359,7 @@
 <!-- ============ COMPARE ============ -->
 <section class="compare-section section" id="compare">
   <div class="section__head section__head--center">
-    <p class="eyebrow" data-num="05" data-reveal>{{t.cmp.eyebrow}}</p>
+    <p class="eyebrow" data-num="06" data-reveal>{{t.cmp.eyebrow}}</p>
     <h2 class="h2" data-reveal>{{t.cmp.h2}}</h2>
   </div>
   <div class="compare" id="compare-slider" data-reveal="scale">
@@ -350,7 +404,7 @@
 <!-- ============ HOW IT WORKS ============ -->
 <section class="how section section--ink on-contrast reveal-clip" id="how">
   <div class="section__head">
-    <p class="eyebrow" data-num="06" data-reveal>{{t.how.eyebrow}}</p>
+    <p class="eyebrow" data-num="07" data-reveal>{{t.how.eyebrow}}</p>
     <h2 class="h2" data-reveal>{{t.how.h2}}</h2>
   </div>
   <ol class="steps" id="steps">
@@ -364,7 +418,7 @@
 <!-- ============ PRICING ============ -->
 <section class="pricing section" id="pricing">
   <div class="section__head section__head--center">
-    <p class="eyebrow" data-num="07" data-reveal>{{t.nav.pricing}}</p>
+    <p class="eyebrow" data-num="08" data-reveal>{{t.nav.pricing}}</p>
     <h2 class="h2" data-reveal>{{t.price.h2}}</h2>
   </div>
 
@@ -436,7 +490,7 @@
 <section class="slides section" id="slides">
   <div class="section__head section__head--split">
     <div>
-      <p class="eyebrow" data-num="08" data-reveal>{{t.nav.brochure}}</p>
+      <p class="eyebrow" data-num="09" data-reveal>{{t.nav.brochure}}</p>
       <h2 class="h2" data-reveal>{{t.br.h2}}</h2>
     </div>
     <div class="slides__actions" data-reveal>
@@ -453,7 +507,7 @@
 <!-- ============ LOCATIONS ============ -->
 <section class="locations section section--ink on-contrast reveal-clip" id="locations">
   <div class="section__head">
-    <p class="eyebrow" data-num="09" data-reveal>{{t.nav.findus}}</p>
+    <p class="eyebrow" data-num="10" data-reveal>{{t.nav.findus}}</p>
     <h2 class="h2" data-reveal>{{t.loc.h2}}</h2>
     <p class="lead" data-reveal>{{t.loc.lead}}</p>
   </div>
@@ -489,7 +543,7 @@
 <!-- ============ FAQ ============ -->
 <section class="faq section" id="faq">
   <div class="section__head section__head--center">
-    <p class="eyebrow" data-num="10" data-reveal>{{t.faq.eyebrow}}</p>
+    <p class="eyebrow" data-num="11" data-reveal>{{t.faq.eyebrow}}</p>
     <h2 class="h2" data-reveal>{{t.faq.h2}}</h2>
   </div>
   <div class="faq__list" data-reveal>
@@ -510,7 +564,7 @@
 <!-- ============ ENQUIRY ============ -->
 <section class="enquire section" id="enquire">
   <div class="enquire__intro">
-    <p class="eyebrow" data-num="11" data-reveal>{{t.nav.enquire}}</p>
+    <p class="eyebrow" data-num="12" data-reveal>{{t.nav.enquire}}</p>
     <h2 class="h2" data-reveal>{{t.enq.h2}}</h2>
     <p class="lead" data-reveal>{{t.enq.lead}}</p>
     <ul class="enquire__points" data-reveal>

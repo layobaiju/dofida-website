@@ -39,7 +39,7 @@ function renderPage(file) {
 // Fills {{t.key}} with the chosen language's text and {{TOKENS}} from config,
 // so prices and contact details always match the PDF.
 function renderTemplate(file, lang = i18n.DEFAULT_LANG) {
-  const clientKeys = file === 'brochure.html' ? ['bro.', 'lang.'] : ['js.', 'theme.', 'plant.', 'lang.'];
+  const clientKeys = file === 'brochure.html' ? ['bro.', 'lang.'] : ['js.', 'theme.', 'plant.', 'lang.', 'sim.', 'app.'];
   const json = JSON.stringify(i18n.clientStrings(lang, clientKeys)).replace(/</g, '\\u003c');
   const tpl = renderPage(file)
     .replace(/\{\{t\.([\w.]+)\}\}/g, (m, key) => i18n.t(lang, key))
