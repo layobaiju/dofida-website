@@ -258,7 +258,7 @@
 
 <div class="divider" data-reveal aria-hidden="true"></div>
 
-<!-- ============ TRY IT LIVE (app simulator) ============ -->
+<!-- ============ SEE IT BILL (animated app preview) ============ -->
 <section class="try section" id="try">
   <div class="section__head section__head--center">
     <p class="eyebrow" data-num="04" data-reveal>{{t.sim.eyebrow}}</p>
@@ -274,24 +274,25 @@
         <span class="sim__os-pill" aria-hidden="true"></span>
       </div>
       <ol class="sim__steps" id="simSteps">
-        <li data-step="add"><i aria-hidden="true"></i>{{t.sim.step1}}</li>
-        <li data-step="review"><i aria-hidden="true"></i>{{t.sim.step2}}</li>
+        <li data-step="search"><i aria-hidden="true"></i>{{t.sim.step1}}</li>
+        <li data-step="voice"><i aria-hidden="true"></i>{{t.sim.step2}}</li>
         <li data-step="print"><i aria-hidden="true"></i>{{t.sim.step3}}</li>
         <li data-step="sales"><i aria-hidden="true"></i>{{t.sim.step4}}</li>
       </ol>
-      <button type="button" class="btn btn--sm btn--ghost sim__reset" id="simReset">{{t.sim.reset}}</button>
     </div>
 
     <div class="sim__device">
       <div class="dev" id="simDevice">
         <div class="dev__hw" aria-hidden="true"><span class="dev__btn dev__btn--a"></span><span class="dev__btn dev__btn--b"></span><span class="dev__btn dev__btn--c"></span></div>
-        <div class="dev__screen scope-paper" id="simScreen" role="region" aria-label="{{t.sim.screenLabel}}">
+        <div class="dev__screen scope-paper" id="simScreen" aria-hidden="true" inert>
           <div class="dev__status" aria-hidden="true">
             <span class="dev__time" id="simTime">9:41</span>
             <span class="dev__cam"></span>
             <span class="dev__icons"><svg viewBox="0 0 18 12"><path d="M1 11h2V8H1zM5 11h2V6H5zM9 11h2V4H9zM13 11h2V1h-2z"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 1 4.2a10 10 0 0 1 14 0z"/></svg><b class="dev__batt"><i></i></b></span>
           </div>
           <div class="dev__app" id="simApp"></div>
+          <div class="pb-voice" id="simVoice"></div>
+          <span class="pb-finger" id="simFinger"></span>
           <div class="dev__home" aria-hidden="true"></div>
         </div>
       </div>
@@ -299,7 +300,7 @@
 
     <div class="sim__printer">
       <div class="sprinter" id="simPrinter">
-        <div class="sprinter__paper" id="simReceipt" aria-live="polite"></div>
+        <div class="sprinter__paper" id="simReceipt"></div>
         <div class="sprinter__body"><span class="sprinter__slot"></span><span class="sprinter__brand">PLANT BILL</span><span class="sprinter__led"></span></div>
       </div>
       <p class="sim__note">{{t.sim.note}}</p>

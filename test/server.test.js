@@ -86,12 +86,12 @@ test('every page renders fully in English, Malayalam and Kannada', async () => {
     const home = await (await fetch(`${base}/?lang=${lang}`)).text();
     assert.ok(home.includes(dictionaries[lang]['nav.services']));
     assert.ok(home.includes(dictionaries[lang]['faq.q2']));
-    // the live app simulator is on the page, with its strings in the page's language
+    // the animated app preview is on the page, with its strings in the page's language
     assert.match(home, /id="sim"/);
     assert.ok(home.includes(dictionaries[lang]['sim.step1']));
     const strings = JSON.parse(home.match(/<script type="application\/json" id="i18n">([^<]*)<\/script>/)[1]);
     assert.equal(strings['sim.tabSales'], dictionaries[lang]['sim.tabSales']);
-    assert.equal(strings['plant.mango'], dictionaries[lang]['plant.mango']);
+    assert.equal(strings['sim.voiceTitle'], dictionaries[lang]['sim.voiceTitle']);
   }
 });
 
