@@ -36,6 +36,60 @@ function renderPage(file) {
   return versionAssets(fs.readFileSync(path.join(PUBLIC, file), 'utf8'));
 }
 
+// Canonical, language alternates, share-card tags and Organization / WebSite
+// structured data, so search engines tie the brand name to this site.
+function seoHead(file, lang) {
+  const site = company.siteUrl;
+  const pagePath = file === 'brochure.html' ? '/brochure' : '/';
+  const urlFor = (l) => `${site}${pagePath}${l === i18n.DEFAULT_LANG ? '' : `?lang=${l}`}`;
+  const tags = [
+    `<link rel="canonical" href="${urlFor(lang)}">`,
+    ...i18n.LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${urlFor(l)}">`),
+    `<link rel="alternate" hreflang="x-default" href="${urlFor(i18n.DEFAULT_LANG)}">`,
+    `<meta property="og:url" content="${urlFor(lang)}">`,
+    `<meta property="og:site_name" content="${company.brand}">`,
+    `<meta property="og:image" content="${site}/img/og-image.png">`,
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    '<meta name="twitter:card" content="summary_large_image">',
+  ];
+  if (file === 'index.html') {
+    const org = {
+      '@type': 'Organization',
+      '@id': `${site}/#organization`,
+      name: company.brand,
+      alternateName: [company.name, company.legalName],
+      url: `${site}/`,
+      logo: `${site}/icon-512.png`,
+      image: `${site}/img/og-image.png`,
+      description: i18n.t('en', 'meta.desc').replace(/&amp;/g, '&'),
+      areaServed: [{ '@type': 'State', name: 'Kerala' }, { '@type': 'State', name: 'Karnataka' }],
+      location: company.locations.map((l) => ({
+        '@type': 'Place',
+        name: `${company.brand} ${l.city}`,
+        address: { '@type': 'PostalAddress', addressLocality: l.city, addressRegion: l.region, addressCountry: 'IN' },
+      })),
+    };
+    const { phone, email } = company.contact;
+    if (phone || email) {
+      org.contactPoint = [{ '@type': 'ContactPoint', contactType: 'sales', areaServed: 'IN', availableLanguage: ['English', 'Malayalam', 'Kannada'], ...(phone && { telephone: phone }), ...(email && { email }) }];
+    }
+    if (company.sameAs.length) org.sameAs = company.sameAs;
+    const website = {
+      '@type': 'WebSite',
+      '@id': `${site}/#website`,
+      name: company.brand,
+      alternateName: [company.name, company.legalName],
+      url: `${site}/`,
+      inLanguage: i18n.LANGS,
+      publisher: { '@id': `${site}/#organization` },
+    };
+    const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': [org, website] }).replace(/</g, '\\u003c');
+    tags.push(`<script type="application/ld+json">${json}</script>`);
+  }
+  return tags.join('\n  ');
+}
+
 // Fills {{t.key}} with the chosen language's text and {{TOKENS}} from config,
 // so prices and contact details always match the PDF.
 function renderTemplate(file, lang = i18n.DEFAULT_LANG) {
@@ -60,6 +114,7 @@ function renderTemplate(file, lang = i18n.DEFAULT_LANG) {
     CONTACT_LINES: contactLines.join(''),
     YEAR: String(new Date().getFullYear()),
     LANG: lang,
+    SEO_HEAD: seoHead(file, lang),
   };
   return tpl.replace(/\{\{(\w+)\}\}/g, (m, key) => (key in vars ? vars[key] : m));
 }

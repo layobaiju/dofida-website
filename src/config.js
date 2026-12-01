@@ -5,6 +5,13 @@
 const company = {
   name: 'Dofida',
   legalName: 'Dofida Group',
+  // How the brand is written for search engines (title, structured data, share cards).
+  brand: 'DOFIDA',
+  // Public address of the site, used for canonical links, the sitemap and share cards.
+  siteUrl: (process.env.SITE_URL || 'https://dofida.in').replace(/\/+$/, ''),
+  // Official social / business profiles (comma-separated URLs in SOCIAL_LINKS).
+  // Listed in the structured data so Google can tie them to the brand. Empty = none.
+  sameAs: (process.env.SOCIAL_LINKS || '').split(',').map((u) => u.trim()).filter((u) => /^https:\/\//.test(u)),
   tagline: 'Software that grows with your nursery',
   serviceArea: 'all of Kerala and Karnataka',
   locations: [

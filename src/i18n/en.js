@@ -6,8 +6,8 @@ module.exports = {
   'lang.label': 'Language',
 
   // ----- page meta -----
-  'meta.title': 'Dofida Group · Websites, apps, e-commerce &amp; Plant Bill',
-  'meta.desc': 'Dofida Group builds and maintains websites, mobile apps, e-commerce stores and custom software for every kind of business, and makes Plant Bill, billing software + printer for plant nurseries. Serving all of Kerala and Karnataka.',
+  'meta.title': 'DOFIDA · Websites, Apps, E-commerce &amp; Plant Bill | Kerala &amp; Karnataka',
+  'meta.desc': 'DOFIDA (Dofida Group) builds and maintains websites, mobile apps, e-commerce stores and custom software for every kind of business, and makes Plant Bill, billing software + printer for plant nurseries. Serving all of Kerala and Karnataka.',
   'meta.ogDesc': 'Websites, apps, e-commerce and custom software for every business, plus Plant Bill for nurseries: ₹{{PRICE_FIRST}} + ₹{{MONTHLY}}/month. Serving all of Kerala &amp; Karnataka.',
 
   // ----- nav -----

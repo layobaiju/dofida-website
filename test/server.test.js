@@ -228,3 +228,20 @@ test('enquiries are rate limited per IP', async () => {
   }
   assert.ok(limited);
 });
+
+test('home page tells search engines the brand, canonical URL and languages', async () => {
+  const html = await (await fetch(`${base}/?lang=kn`)).text();
+  assert.match(html, /<title>DOFIDA · /);
+  assert.match(html, /<link rel="canonical" href="https:\/\/dofida\.in\/\?lang=kn">/);
+  for (const l of ['en', 'ml', 'kn', 'x-default']) assert.match(html, new RegExp(`hreflang="${l}"`));
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  const [org, site] = ld['@graph'];
+  assert.equal(org['@type'], 'Organization');
+  assert.equal(org.name, 'DOFIDA');
+  assert.equal(org.url, 'https://dofida.in/');
+  assert.equal(site['@type'], 'WebSite');
+  assert.equal(site.name, 'DOFIDA');
+  for (const f of ['/favicon-48.png', '/apple-touch-icon.png', '/icon-512.png', '/img/og-image.png', '/sitemap.xml', '/robots.txt']) {
+    assert.equal((await fetch(`${base}${f}`)).status, 200, f);
+  }
+});
