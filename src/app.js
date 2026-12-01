@@ -111,6 +111,7 @@ function renderTemplate(file, lang = i18n.DEFAULT_LANG) {
     DISCOUNT: String(pricing.additionalDiscountPercent),
     MONTHLY: formatINR(pricing.monthly),
     MONTHLY_RAW: String(pricing.monthly),
+    FIRST_YEAR: formatINR(pricing.firstNursery + pricing.monthly * 12),
     CONTACT_LINES: contactLines.join(''),
     YEAR: String(new Date().getFullYear()),
     LANG: lang,

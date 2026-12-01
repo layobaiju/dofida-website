@@ -245,3 +245,14 @@ test('home page tells search engines the brand, canonical URL and languages', as
     assert.equal((await fetch(`${base}${f}`)).status, 200, f);
   }
 });
+
+test('numbers are already correct in the HTML, before any animation runs', async () => {
+  const html = await (await fetch(base)).text();
+  assert.match(html, /data-count="6">6</);
+  assert.match(html, /data-prefix="₹">₹199</);
+  assert.match(html, /id="calcYear">22,388</);
+  assert.doesNotMatch(html, /data-count="[^"]*"[^>]*>0</);
+  const bro = await (await fetch(`${base}/brochure`)).text();
+  assert.match(bro, /data-count="20000">20,000</);
+  assert.doesNotMatch(bro, /data-count="[^"]*"[^>]*>0</);
+});

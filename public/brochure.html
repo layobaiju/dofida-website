@@ -89,7 +89,7 @@
               <li><span>{{t.plant.hibiscus}} × 1</span><b>₹180</b></li>
               <li><span>{{t.plant.rose}} × 4</span><b>₹360</b></li>
             </ul>
-            <div class="br-phone__total"><span>{{t.app.total}}</span><b>₹<span data-count="1600">0</span></b></div>
+            <div class="br-phone__total"><span>{{t.app.total}}</span><b>₹<span data-count="1600">1,600</span></b></div>
             <div class="br-phone__btn">{{t.app.print}}</div>
           </div>
         </div>
@@ -157,13 +157,13 @@
       <div class="br-prices">
         <div class="br-price br-price--dark" data-a="flip">
           <small>{{t.bro.first}}</small>
-          <b>₹<span data-count="{{PRICE_FIRST_RAW}}">0</span></b>
+          <b>₹<span data-count="{{PRICE_FIRST_RAW}}">{{PRICE_FIRST}}</span></b>
           <span>{{t.bro.firstS}}</span>
         </div>
         <div class="br-price" data-a="flip">
           <em class="br-stamp">-{{DISCOUNT}}%</em>
           <small>{{t.bro.extra}}</small>
-          <b>₹<span data-count="{{PRICE_ADDITIONAL_RAW}}">0</span></b>
+          <b>₹<span data-count="{{PRICE_ADDITIONAL_RAW}}">{{PRICE_ADDITIONAL}}</span></b>
           <span>{{t.bro.extraS}}</span>
         </div>
       </div>
@@ -174,7 +174,7 @@
     <section class="br-slide br-monthly" data-t="diagonal" data-title="{{t.bro.t7}}" aria-roledescription="slide">
       <p class="br-eyebrow br-center" data-a="down">{{t.bro.monthEyebrow}}</p>
       <div class="br-monthly__price" data-a="zoom">
-        <b>₹<span data-count="{{MONTHLY_RAW}}">0</span></b><span>{{t.bro.perMonth}}</span>
+        <b>₹<span data-count="{{MONTHLY_RAW}}">{{MONTHLY}}</span></b><span>{{t.bro.perMonth}}</span>
       </div>
       <p class="br-monthly__line" data-a="up">{{t.bro.monthLine}}</p>
       <div class="br-monthly__demo" data-a="up" aria-live="off">

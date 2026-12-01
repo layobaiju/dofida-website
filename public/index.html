@@ -155,10 +155,10 @@
   <p class="eyebrow" data-num="01" data-reveal>{{t.about.eyebrow}}</p>
   <p class="about__statement" data-words data-accent="{{t.about.accent}}">{{t.about.statement}}</p>
   <div class="about__facts">
-    <div class="fact" data-reveal><b data-count="6">0</b><span>{{t.about.f1}}</span></div>
-    <div class="fact" data-reveal><b data-count="2">0</b><span>{{t.about.f2}}</span></div>
-    <div class="fact" data-reveal><b data-count="{{MONTHLY_RAW}}" data-prefix="₹">0</b><span>{{t.about.f3}}</span></div>
-    <div class="fact" data-reveal><b data-count="2">0</b><span>{{t.about.f4}}</span></div>
+    <div class="fact" data-reveal><b data-count="6">6</b><span>{{t.about.f1}}</span></div>
+    <div class="fact" data-reveal><b data-count="2">2</b><span>{{t.about.f2}}</span></div>
+    <div class="fact" data-reveal><b data-count="{{MONTHLY_RAW}}" data-prefix="₹">₹{{MONTHLY}}</b><span>{{t.about.f3}}</span></div>
+    <div class="fact" data-reveal><b data-count="2">2</b><span>{{t.about.f4}}</span></div>
   </div>
 </section>
 
@@ -484,7 +484,7 @@
       <div class="calc__row calc__row--save"><span>{{t.calc.save}}</span><b>₹<span id="calcSave">0</span></b></div>
       <div class="calc__total"><span>{{t.calc.once}}</span><b>₹<span id="calcTotal">{{PRICE_FIRST}}</span></b></div>
       <div class="calc__row calc__row--monthly"><span>{{t.calc.monthly}}</span><b>₹{{MONTHLY}} {{t.price.perMonth}}</b></div>
-      <div class="calc__row calc__row--year"><span>{{t.calc.year}}</span><b>₹<span id="calcYear">0</span></b></div>
+      <div class="calc__row calc__row--year"><span>{{t.calc.year}}</span><b>₹<span id="calcYear">{{FIRST_YEAR}}</span></b></div>
       <a class="btn btn--ink btn--block" href="#enquire" id="calcEnquire">{{t.calc.enquire}}</a>
     </div>
   </div>
